@@ -185,7 +185,6 @@ function ApiPractice() {
       </div>
 
       <div className="panel">
-        <div style={{ marginBottom: 8 }}><em>Showing first six example posts; content is in English.</em></div>
         <table>
           <thead>
             <tr>
