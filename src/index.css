@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg: #eceff1;            /* refined light page background */
+  --surface: #444444;       /* even lighter panels for readability */
+  --muted: #556674;
+  --accent: #6c7cff;
+  --accent-alt: #5aa0ff;
+  --card: #4a4a4a;           /* match the softer surface */
+  --card-border: rgba(0,0,0,0.1);
+  --glass: rgba(0,0,0,0.04);
+  --text: #111111;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --radius: 12px;
+  --transition: 180ms ease;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background: radial-gradient(700px 400px at 20% 8%, rgba(108,124,255,0.06), transparent), linear-gradient(180deg,var(--bg) 0%, #fafafa 100%);color:var(--text);min-height:100vh;overflow-y:scroll;scroll-behavior:smooth;}
+
+.container{max-width:980px;margin:32px auto;padding:20px}
+
+/* Header */
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px 0}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-alt));display:flex;align-items:center;justify-content:center}
+.brand h1{margin:0;font-size:18px}
+.nav{display:flex;gap:14px}
+.nav a{color:var(--muted);text-decoration:none;padding:10px 14px;border-radius:var(--radius);font-weight:500;transition:background var(--transition),color var(--transition);}
+.nav a:hover{background:var(--glass);color:var(--text);}
+.nav .active{background:var(--accent-alt);color:var(--text);}
+
+/* Card */
+.card{background:var(--surface);border:1px solid var(--card-border);padding:20px;border-radius:var(--radius);transition:background var(--transition);} .card:hover{background:rgba(108,124,255,0.05);} 
+
+/* wide variant for panels and cards */
+.panel--wide, .card--wide{max-width:520px;}
+
+/* Panel for API form */
+.panel {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--accent-alt);
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.panel-header strong { color: var(--accent); }
+
+.panel-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+.form-label { display:block; font-size:13px; color:var(--muted); margin-bottom:6px }
+.input::placeholder { color: rgba(255,255,255,0.45); }
+.two-column { display:flex; gap:16px; align-items:flex-start }
+@media (max-width:760px){ .two-column{ flex-direction:column } }
+
+/* Inputs & buttons */
+.input{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.01);color:var(--text);margin-bottom:10px}
+.input:focus{outline:none;border-color:var(--accent-alt);background:rgba(108,124,255,0.06)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;font-weight:600;transition:transform var(--transition),background var(--transition);} .btn:hover{transform:translateY(-2px);} .btn-primary{background:var(--accent);color:#fff;} .btn-primary:hover{background:var(--accent-alt);} .btn-ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03);} .btn-danger{background:var(--danger);color:#fff;}
+
+.form-row{display:flex;gap:12px}
+.actions{display:flex;gap:10px}
+.card--wide{max-width:520px}
+.input--tall{height:110px}
+.mt-3{margin-top:12px}
+.ml-2{margin-left:10px}
+.text-danger{color:var(--danger)}
+.text-success{color:var(--success)}
+
+table{width:100%;border-collapse:collapse;background:transparent;border:1px solid rgba(255,255,255,0.03);border-radius:8px;overflow:hidden}
+th{background:rgba(255,255,255,0.02);padding:12px;text-align:left;font-weight:600}
+td{padding:12px;border-top:1px solid rgba(255,255,255,0.02)}
+tr:hover td{background:rgba(255,255,255,0.04);} 
+tr:focus-within td{background:rgba(108,124,255,0.04);} 
+
+@media (max-width:760px){.form-row{flex-direction:column}}
+
+/* default is light theme; no separate media query needed anymore */
+
+/* Spinner */
+.spinner{
+  display:inline-block;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,0.12);
+  border-top-color:rgba(255,255,255,0.9);
+  animation:spin 800ms linear infinite;
+  vertical-align:middle;
+  margin-right:8px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
